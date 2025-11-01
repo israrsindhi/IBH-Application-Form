@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Indus Boys Hostel - Registration Form</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <style>
+        /* --- General Variables & Base Styles --- */
+        :root {
+            --primary-blue: #082d4c; /* Deep, handsome blue */
+            --accent-blue: #1e6cb0;
+            --accent-green: #2ecc71;
+            --light-bg: #f5f8fa;
+            --form-bg-light: #ffffff;
+            --border-color: #dbe4ee;
+            --text-dark: #333333;
+            --text-light: #7a869a;
+            --print-bg-color: #ffffff;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background-color: var(--light-bg);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+            font-size: 14px;
+            line-height: 1.4;
+            color: var(--text-dark);
+        }
+
+        /* --- Main Containers & Web Design --- */
+        .container {
+            width: 100%;
+            max-width: 900px;
+            background: var(--form-bg-light);
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+            box-sizing: border-box;
+            position: relative;
+        }
+        
+        /* Subtle top border gradient for modern look */
+        .container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-blue), var(--accent-green));
+            border-radius: 12px 12px 0 0;
+        }
+
+        #preview-container { 
+            display: none; 
+            border: none;
+            box-shadow: none;
+        }
+        .print-hide { display: block; }
+
+        /* --- Typography & Headings (Web) --- */
+        .hostel-name {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: var(--primary-blue);
+            text-align: center;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+        }
+        .header-subtitle {
+            font-size: 0.95rem;
+            color: var(--accent-blue);
+            font-weight: 600;
+            text-align: center;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 15px;
+        }
+        .section-header {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid var(--primary-blue);
+            color: var(--primary-blue);
+        }
+
+        /* --- Form Elements & Layout (Web) --- */
+        .form-section {
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border: 1px solid var(--border-color);
+            background: #ffffff;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+        }
+        .personal-details-section {
+            border-left: 4px solid var(--primary-blue);
+        }
+        .emergency-details-section {
+            border-left: 4px solid #e74c3c;
+        }
+        
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+        }
+        
+        .personal-details-section .form-grid {
+            grid-template-columns: repeat(3, 1fr);
+        }
+        
+        .photo-grid-item {
+            grid-column: 3 / 4;
+            grid-row: 1 / 4;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .personal-details-section #fullName-group {
+            grid-column: 1 / 3;
+        }
+
+        .input-group label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 5px;
+        }
+
+        .form-input, .form-select, .form-textarea {
+            padding: 10px 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            font-size: 0.9rem;
+            transition: border-color 0.2s;
+        }
+        
+        .form-input:focus, .form-select:focus, .form-textarea:focus {
+            border-color: var(--primary-blue);
+            box-shadow: 0 0 0 2px rgba(8, 45, 76, 0.1);
+            outline: none;
+        }
+        .full-width {
+            grid-column: 1 / -1;
+        }
+        
+        /* --- Preview Layout Styles --- */
+        .preview-header {
+            padding: 15px;
+            border-bottom: 3px double var(--primary-blue);
+            margin-bottom: 15px;
+            background: var(--light-bg);
+            border-radius: 8px;
+        }
+        
+        .preview-title-bar {
+            text-align: center;
+            background: linear-gradient(135deg, var(--primary-blue), var(--accent-blue));
+            padding: 8px 0;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: white;
+            border-radius: 6px;
+            margin-top: 10px;
+        }
+        
+        .preview-section-title {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+            padding-bottom: 5px;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            border-bottom: 2px solid var(--accent-green);
+        }
+
+        /* Two-column layout for preview data (Web view) */
+        .preview-data-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0;
+            margin-bottom: 10px;
+        }
+
+        .data-row {
+            display: flex;
+            margin-bottom: 4px;
+            padding: 4px 8px;
+            transition: background 0.1s ease;
+        }
+        
+        .data-row:nth-child(even) {
+            background: #fdfdfd;
+        }
+        
+        .data-label {
+            font-weight: 600;
+            width: 45%;
+            font-size: 0.85rem;
+        }
+
+        .data-value {
+            width: 55%;
+            font-size: 0.85rem;
+        }
+
+        /* Signature Area (Web view) */
+        .signature-area {
+            margin-top: 30px;
+            padding-top: 15px;
+            border-top: 2px solid var(--border-color);
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 20px;
+        }
+        .signature-line .signature-box {
+            height: 50px;
+        }
+
+        /* ------------------------------------------- */
+        /* --- FINAL AGGRESSIVE PRINT STYLES --- */
+        /* ------------------------------------------- */
+        @media print {
+            /* 1. Strict A4 Sizing and Minimal Margins */
+            @page {
+                size: A4;
+                margin: 5mm; 
+            }
+            
+            body { 
+                background: var(--print-bg-color) !important;
+                padding: 0 !important;
+                margin: 0 !important;
+                font-size: 8pt; 
+                line-height: 1.05;
+                overflow: hidden; 
+            }
+
+            .container, #form-container { display: none !important; }
+            
+            #preview-container {
+                display: block !important;
+                width: 200mm; /* Full width minus margins */
+                max-width: 200mm; 
+                margin: 0 auto !important; 
+                padding: 0 !important; 
+                box-sizing: border-box;
+            }
+
+            .print-hide, .action-buttons { display: none !important; }
+
+            /* 2. Custom Header Layout with Background Image */
+            .preview-header {
+                padding: 5px !important; 
+                margin-bottom: 5px !important;
+                border: 1px solid #ddd !important;
+                border-radius: 3px !important;
+
+                /* Background Image with Color Grading/Opacity */
+                /* Assuming israr.png is a subtle texture/design image */
+                background-image: 
+                    linear-gradient(to top, rgba(255, 255, 255, 0.9), rgba(240, 248, 255, 0.9)), /* Light white/blue overlay */
+                    url('https://i.postimg.cc/qMS8HVgd/556144340-122111228312996210-2575110073387623538-n.png'); 
+                background-size: cover;
+                background-position: center;
+                background-blend-mode: normal; /* Normal blend with the top layer providing the color grading/opacity */
+                opacity: 1; /* Keep opacity at 1 for maximum contrast on text */
+            }
+
+            /* Three-Column Header for Print */
+            .preview-header-print-layout {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                width: 100%;
+            }
+            
+            .print-header-left, .print-header-right {
+                flex-basis: 35%; /* Contact and Registry take space */
+            }
+            .print-header-center {
+                flex-basis: 30%; /* Logo and Name take center space */
+                text-align: center;
+            }
+
+            /* Logo Alignment/Sizing */
+            .preview-logo {
+                display: block;
+                margin: 0 auto 2px auto !important;
+                width: 35px !important;
+                height: 35px !important;
+            }
+
+            .hostel-name {
+                font-size: 10pt !important; 
+                margin-bottom: 0 !important;
+                line-height: 1.1;
+            }
+            .header-subtitle {
+                font-size: 7pt !important;
+                margin-bottom: 0 !important;
+                padding-bottom: 0 !important;
+                border-bottom: none !important;
+            }
+
+            /* Contact Bar (Left Side) */
+            .print-contact-bar {
+                text-align: left;
+                font-size: 7pt !important;
+                color: #555 !important;
+                padding-left: 5px;
+            }
+            .print-contact-bar p {
+                margin: 1px 0 !important;
+            }
+            .print-contact-bar strong { font-weight: 700; color: var(--primary-blue); }
+            
+            /* Registry/Date (Right Side) */
+            .preview-meta {
+                text-align: right;
+                padding-right: 5px;
+            }
+            .preview-meta p {
+                font-size: 7pt !important;
+                padding: 1px 0 !important;
+                margin: 1px 0 !important;
+                border: none !important;
+                background: transparent !important;
+            }
+
+            /* Section Titles */
+            .preview-title-bar {
+                padding: 3px 0 !important;
+                font-size: 9pt !important;
+                margin-top: 5px !important;
+            }
+            .preview-section-title {
+                margin-top: 8px !important;
+                margin-bottom: 4px !important;
+                font-size: 8pt !important;
+                padding-bottom: 2px !important;
+            }
+
+            /* --- CRITICAL: Two fields per line --- */
+            .preview-data-grid { 
+                grid-template-columns: 1fr 1fr !important;
+                margin-bottom: 3px !important;
+            }
+            
+            .data-row {
+                grid-column: span 1 !important; 
+                padding: 2px 4px !important; 
+                margin-bottom: 0 !important;
+                display: block !important; 
+            }
+            
+            .data-row.full-width-preview {
+                grid-column: 1 / -1 !important; 
+            }
+
+            .data-label {
+                font-size: 8pt !important; 
+                line-height: 1.1;
+                margin-bottom: 0px !important;
+            }
+
+            .data-value {
+                font-size: 8pt !important;
+                line-height: 1.1;
+                border-bottom: 1px dotted #ccc;
+                padding-bottom: 0px;
+            }
+            
+            /* Rules and Consent */
+            .preview-rules-and-consent p, .preview-rules-list li { 
+                font-size: 7.5pt !important; 
+                line-height: 1.1;
+                margin-bottom: 2px !important;
+            }
+            .preview-rules-list { padding-left: 18px !important; }
+
+            /* Signature Area */
+            .signature-area {
+                margin-top: 10px !important;
+                padding-top: 8px !important;
+                gap: 8px !important; 
+            }
+            .signature-line .signature-box { 
+                height: 30px !important; 
+            } 
+            .signature-line span { font-size: 0.65rem !important; }
+            .signature-line .signature-role { font-size: 0.55rem !important; }
+
+            /* Ensure good print contrast */
+            * {
+                color: #000 !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="form-container" class="container">
+        
+        <div style="margin-bottom: 30px;" class="print-hide">
+             <div style="text-align: center;">
+                <h1 class="hostel-name">THE INDUS BOYS HOSTEL</h1>
+                <p class="header-subtitle">SUKKUR - PREMIUM STUDENT ACCOMMODATION</p>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 15px;">
+                <img src="https://i.postimg.cc/RFFccnLV/2-removebg-preview.png" alt="Hostel Logo" class="preview-logo" style="width: 80px; height: 80px;">
+                <div style="text-align: right;">
+                    <p style="font-size: 0.9rem; margin: 0; padding: 8px 15px; background: #f8fafc; border-radius: 8px; border: 1px solid var(--border-color);">
+                        <strong>Registration #:</strong> ________________
+                    </p>
+                    <p style="font-size: 0.9rem; margin: 8px 0 0 0; padding: 8px 15px; background: #f8fafc; border-radius: 8px; border: 1px solid var(--border-color);">
+                        <strong>Date:</strong> ________________
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <form id="hostelForm">
+            <div class="space-y-8">
+                
+                <div class="form-section personal-details-section">
+                    <h2 class="section-header">Personal Details</h2>
+                    
+                    <div class="form-grid">
+                        
+                        <div class="input-group photo-grid-item">
+                            <label for="studentPhoto" style="text-align: center;">Student Photo (Passport Size)</label>
+                            <div id="photo-preview-box" style="border: 2px dashed var(--primary-blue); border-radius: 8px; width: 150px; height: 180px; display: flex; justify-content: center; align-items: center; overflow: hidden; margin-bottom: 10px;">
+                                <img id="student-photo" src="" alt="Student Photo Preview" style="object-fit: cover;">
+                                <div class="photo-placeholder" style="color: var(--text-light); font-size: 0.8rem;">Click to Upload</div>
+                            </div>
+                            <input type="file" id="studentPhoto" name="studentPhoto" accept="image/*" class="form-input" style="padding: 8px;">
+                        </div>
+                        
+                        <div class="input-group" id="fullName-group">
+                            <label for="fullName">Full Name</label>
+                            <input type="text" id="fullName" name="fullName" placeholder="Enter your full name" class="form-input" required>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="dob">Date of Birth</label>
+                            <input type="date" id="dob" name="dob" class="form-input" required>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="gender">Gender</label>
+                            <select id="gender" name="gender" class="form-input" required>
+                                <option value="">Select Gender</option>
+                                <option value="Male">Male</option>
+                                
+                            </select>
+                        </div>
+
+                         <div class="input-group">
+                            <label for="cnic">CNIC / Passport No</label>
+                            <input type="text" id="cnic" name="cnic" placeholder="e.g., 42101-1234567-8" class="form-input" required>
+                        </div>
+                        <div class="input-group">
+                            <label for="contact1">Contact Number 1 (Primary)</label>
+                            <input type="tel" id="contact1" name="contact1" placeholder="Primary Contact Number" class="form-input" required>
+                        </div>
+                        <div class="input-group">
+                            <label for="contact2">Contact Number 2 (Optional)</label>
+                            <input type="tel" id="contact2" name="contact2" placeholder="Alternate Contact Number" class="form-input">
+                        </div>
+                
+                        
+                        <div class="input-group">
+                            <label for="institution">Institution Name</label>
+                            <input type="text" id="institution" name="institution" placeholder="Institution Name" class="form-input" required>
+                        </div>
+                        <div class="input-group">
+                            <label for="course">Course / Program / Job</label>
+                            <input type="text" id="course" name="course" placeholder="Course / Program / Job" class="form-input" required>
+                        </div>
+                        <div class="input-group">
+                            <label for="location">City/Location of Institution</label>
+                            <input type="text" id="location" name="location" placeholder="City/Location" class="form-input" required>
+                        </div>
+                    
+                        <div class="input-group full-width">
+                            <label for="address">Permanent Address</label>
+                            <textarea id="address" name="address" rows="2" placeholder="Permanent Address" class="form-textarea" required></textarea>
+                        </div>
+
+                    </div>
+                </div>
+                       
+
+                <div class="form-section emergency-details-section">
+                    <h2 class="section-header" style="border-bottom-color: #e74c3c;">Emergency Contact Details</h2>
+                    <div class="form-grid">
+                        <div class="input-group">
+                            <label for="eName">Full Name of Contact</label>
+                            <input type="text" id="eName" name="eName" placeholder="Emergency Contact Name" class="form-input" required>
+                        </div>
+                        <div class="input-group">
+                            <label for="eRelationship">Relationship</label>
+                            <input type="text" id="eRelationship" name="eRelationship" placeholder="Relationship to Student" class="form-input" required>
+                        </div>
+                        <div class="input-group">
+                            <label for="eContact1">Primary Contact Number</label>
+                            <input type="tel" id="eContact1" name="eContact1" placeholder="Primary Contact Number" class="form-input" required>
+                        </div>
+                        <div class="input-group full-width">
+                            <label for="eAddress">Emergency Contact Full Address</label>
+                            <textarea id="eAddress" name="eAddress" rows="2" placeholder="Emergency Contact Full Address" class="form-textarea" required></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h2 class="section-header" style="border-bottom-color: #ccc;">Rules & Regulations Affidavit</h2>
+                    
+                    <div class="rules-box">
+                        <p style="font-weight: 700; font-size: 0.9rem; margin-top: 0; padding-bottom: 5px; border-bottom: 1px solid #eee;">HOSTEL RULES & REGULATIONS:</p>
+                        <ol class="rules-list" style="font-size: 0.85rem;">
+                            <li><strong>NO SMOKING, ALCOHOL, OR DRUGS</strong> are permitted inside the premises.</li>
+                            <li><strong>IT IS MANDATORY TO SECURE YOUR PERSONAL ITEMS</strong> (mobile, watch, cash, etc.). HOSTEL MANAGEMENT WILL NOT BE RESPONSIBLE for any loss.</li>
+                            <li>Visitors are strictly restricted from 9:00 PM - 8:00 AM without prior approval.</li>
+                            <li>Unauthorized / Uniformed guests are not allowed.</li>
+                            <li>Cleanliness and quiet hours must be observed at all times.</li>
+                            <li>Any damage to hostel property will be fined.</li>
+                            <li>Random inspections may be conducted.</li>
+                            <li>Violations can lead to suspension or removal from the hostel, without refund at any stage.</li>
+                        </ol>
+                        
+                        <div style="border-top: 1px solid #eee; padding-top: 15px; margin-top: 15px;">
+                            <p style="text-align: justify; font-size: 0.9rem;">
+                                I, <strong id="consentNamePlaceholder">_______________________</strong>, hereby declare that I have read and understood all the hostel rules and regulations. I agree to follow them without exception. I will be responsible for the behavior and conduct of any guest I invite, and I understand that violations may result in disciplinary action or eviction.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div style="display: flex; align-items: center; margin-top: 10px;">
+                        <input type="checkbox" id="agree" name="agree" style="margin-right: 6px; width: 16px; height: 16px;" required>
+                        <label for="agree" style="font-size: 0.8rem; color: #333; font-weight: 600;">I confirm I have read, understood, and accept all the terms and conditions.</label>
+                    </div>
+                </div>
+
+                <button type="submit" class="submit-button" style="width: 100%; padding: 14px; background: linear-gradient(135deg, var(--primary-blue), var(--accent-blue)); color: white; border: none; border-radius: 8px; font-weight: 700; cursor: pointer; transition: all 0.3s;">
+                    <span>Preview Application & Finalize</span>
+                </button>
+            </div>
+        </form>
+    </div>
+
+
+    <div id="preview-container" class="container">
+        
+        <div class="preview-header">
+            <div class="preview-header-print-layout">
+                
+                <div class="print-header-left print-contact-bar">
+                    <p><strong>Contact:</strong> +92 315 3491876</p>
+                    <p><strong>Email:</strong> indusboyshostelsuk@gmail.com</p>
+                    <p><strong>Address:</strong> Sukkur, Sindh, Pakistan</p>
+                </div>
+
+                <div class="print-header-center">
+                    <img src="https://i.postimg.cc/RFFccnLV/2-removebg-preview.png" alt="Hostel Logo" class="preview-logo">
+                    <h1 class="hostel-name" style="color: var(--primary-blue) !important;">THE INDUS BOYS HOSTEL</h1>
+                    <p class="header-subtitle" style="color: #666 !important; font-weight: 600;">SUKKUR - PREMIUM STUDENT ACCOMMODATION</p>
+                </div>
+                
+                <div class="print-header-right preview-meta">
+                    <p><strong>Registration #:</strong> ________________</p>
+                    <p><strong>Date:</strong> ________________</p>
+                </div>
+            </div>
+
+            <div class="preview-title-bar">
+                OFFICIAL HOSTEL REGISTRATION FORM
+            </div>
+        </div>
+        
+        <div id="preview-content">
+            </div>
+        
+        <div class="preview-rules-and-consent" style="margin-top: 15px;">
+            <p style="font-weight: 700; color: var(--primary-blue); margin-bottom: 5px;">
+                RULES AND CONSENT ACKNOWLEDGMENT
+            </p>
+            <p style="color: var(--text-dark); margin-bottom: 10px; line-height: 1.3;">
+                I hereby acknowledge that I have read, understood, and agree to abide by all the rules and regulations 
+                of The Indus Boys Hostel. I understand that violations may result in disciplinary action including 
+                possible eviction without refund.
+            </p>
+            <p style="font-weight: 600; color: var(--text-dark);">
+                Accepted by: <span id="previewConsentName" style="border-bottom: 1px solid var(--text-dark); padding-bottom: 2px;">_______________________</span>
+            </p>
+        </div>
+
+        <div class="signature-area">
+            <div class="signature-line" style="text-align: center;">
+                <div class="signature-box" style="border-bottom: 1px solid #333;"></div>
+                <span>Student Signature</span>
+                <div class="signature-role" style="font-size: 0.7rem; color: var(--text-light);">Applicant</div>
+            </div>
+            <div class="signature-line" style="text-align: center;">
+                <div class="signature-box" style="border-bottom: 1px solid #333;"></div>
+                <span>Parent/Guardian Signature</span>
+                <div class="signature-role" style="font-size: 0.7rem; color: var(--text-light);">Legal Guardian</div>
+            </div>
+            <div class="signature-line" style="text-align: center;">
+                <div class="signature-box" style="border-bottom: 1px solid #333;"></div>
+                <span>Hostel Management</span>
+                <div class="signature-role" style="font-size: 0.7rem; color: var(--text-light);">Authorized Signatory</div>
+            </div>
+        </div>
+
+        <div class="action-buttons print-hide">
+            <p style="text-align: center; font-size: 1rem; font-weight: 600; color: var(--primary-blue); margin-bottom: 15px; margin-top: 15px; border-top: 1px solid #eee; padding-top: 15px;">
+                ✅ Application Finalized. Download it and send it to: ⬆ Whatsapp or at 03153491876.
+            </p>
+            <div class="action-grid" style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px;">
+                 <button id="downloadPdf" class="action-button" style="background: var(--primary-blue); color: white; padding: 10px; border: none; border-radius: 6px; font-weight: 600; cursor: pointer;">
+                    Download PDF (Print)
+                </button>
+                <button id="downloadImage" class="action-button" style="background: #e67e22; color: white; padding: 10px; border: none; border-radius: 6px; font-weight: 600; cursor: pointer;">
+                    Download Image (for WA)
+                </button>
+                <a id="whatsappLink" href="" target="_blank" class="action-button" style="background: var(--accent-green); color: white; padding: 10px; border-radius: 6px; font-weight: 600; text-decoration: none; text-align: center; display: block;">
+                    Send to WhatsApp
+                </a>
+            </div>
+            
+            <button id="editForm" class="action-button" style="width: 100%; margin-top: 15px; background: #95a5a6; color: white; padding: 10px; border: none; border-radius: 6px; font-weight: 600; cursor: pointer;">
+                Edit Application
+            </button>
+        </div>
+    </div>
+
+      <script>
+        // Data structure to map input IDs to display labels
+        const fieldLabels = {
+            'Personal Details & Preferences': {
+                'fullName': 'Full Name', 'dob': 'Date of Birth', 'gender': 'Gender', 'cnic': 'CNIC / Passport No', 
+                'contact1': 'Contact Number 1 (Primary)', 'contact2': 'Contact Number 2 (Optional)', 
+                'institution': 'Institution Name', 'course': 'Course/Program/Job', 'location': 'City/Location',
+                
+                'address': 'Permanent Address' /* This field will be full-width in the preview */
+            },
+            'Emergency Contact Details': {
+                'eName': 'Contact Name', 'eRelationship': 'Relationship',  
+                'eContact1': 'Primary Contact', 
+                'eAddress': 'Full Address' /* This field will be full-width in the preview */
+            }
+        };
+
+        const form = document.getElementById('hostelForm');
+        const previewContent = document.getElementById('preview-content');
+        const formContainer = document.getElementById('form-container');
+        const previewContainer = document.getElementById('preview-container');
+        const photoInput = document.getElementById('studentPhoto');
+        const photoPreviewImg = document.getElementById('student-photo');
+        const photoPreviewBox = document.getElementById('photo-preview-box');
+        const photoPlaceholder = photoPreviewBox.querySelector('.photo-placeholder');
+
+        // Photo Upload Handler
+        photoPreviewBox.addEventListener('click', () => photoInput.click());
+        photoInput.addEventListener('change', function(e) {
+            if (this.files && this.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    photoPreviewImg.src = e.target.result;
+                    photoPreviewImg.style.display = 'block';
+                    photoPlaceholder.style.display = 'none';
+                }
+                reader.readAsDataURL(this.files[0]);
+            }
+        });
+
+        // Initial setup to link name input to the consent placeholder
+        document.getElementById('fullName').addEventListener('input', function() {
+            const name = this.value || '_______________________';
+            document.getElementById('consentNamePlaceholder').textContent = name;
+            document.getElementById('previewConsentName').textContent = name;
+        });
+
+        form.addEventListener('submit', function(event) {
+            event.preventDefault(); 
+
+            // 1. Generate Preview HTML
+            let previewHTML = '';
+            
+            // Start of Photo and Data Flex Container
+            previewHTML += `<div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 15px;">`;
+            
+            // Photo Container
+            const photoSrc = photoPreviewImg.src;
+            let photoBoxHtml = '';
+
+            if (photoSrc && photoPreviewImg.style.display !== 'none') {
+                 photoBoxHtml = `
+                    <div class="preview-photo-box" style="border: 1px solid var(--border-color); padding: 2px; width: 80px; height: 100px; flex-shrink: 0; border-radius: 4px; box-shadow: 0 1px 4px rgba(0,0,0,0.1);">
+                        <img src="${photoSrc}" alt="Student Photo" style="width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 2px;">
+                        <p style="text-align: center; font-size: 0.5rem; margin-top: 2px; color: var(--text-light); line-height: 1;">Student Photo</p>
+                    </div>
+                `;
+            } else {
+                 photoBoxHtml = `
+                    <div class="preview-photo-box" style="border: 1px dashed #ccc; background: #f8f8f8; width: 80px; height: 100px; flex-shrink: 0; border-radius: 4px; display: flex; align-items: center; justify-content: center; text-align: center;">
+                        <p style="color: #999; font-size: 0.5rem; line-height: 1.2;">No Photo Uploaded</p>
+                    </div>
+                `;
+            }
+            
+            previewHTML += `<div style="order: 2; margin-left: 10px;">${photoBoxHtml}</div>`; // Photo on the right
+            
+            // Data Container for Personal Details
+            previewHTML += `<div style="order: 1; flex-grow: 1; margin-right: 5px;">`;
+            previewHTML += `<h2 class="preview-section-title">Personal Details & Preferences</h2>`;
+            previewHTML += `<div class="preview-data-grid">`;
+            
+            // Insert Personal Details data
+            for (const id in fieldLabels['Personal Details & Preferences']) {
+                const label = fieldLabels['Personal Details & Preferences'][id];
+                const inputElement = document.getElementById(id);
+                let value = inputElement ? inputElement.value : 'N/A';
+                
+                if (id === 'dob' && value) {
+                    value = new Date(value).toLocaleDateString();
+                }
+                
+                const isFullWidth = (id === 'address') ? ' full-width-preview' : '';
+
+                previewHTML += `
+                    <div class="data-row${isFullWidth}">
+                        <div class="data-label">${label}:</div>
+                        <div class="data-value">${value || 'Not Provided'}</div>
+                    </div>
+                `;
+            }
+            previewHTML += `</div></div>`; // End of Data Container and flex wrapper
+            previewHTML += `</div>`; // End of Photo and Data Flex Container
+
+
+            // Emergency Contact Details (Separate Section)
+            previewHTML += `
+                <h2 class="preview-section-title">Emergency Contact Details</h2>
+                <div class="preview-data-grid" style="margin-top: 2px;">
+            `;
+            for (const id in fieldLabels['Emergency Contact Details']) {
+                const label = fieldLabels['Emergency Contact Details'][id];
+                const inputElement = document.getElementById(id);
+                let value = inputElement ? inputElement.value : 'N/A';
+                
+                const isFullWidth = (id === 'eAddress') ? ' full-width-preview' : '';
+
+                previewHTML += `
+                    <div class="data-row${isFullWidth}">
+                        <div class="data-label">${label}:</div>
+                        <div class="data-value">${value || 'Not Provided'}</div>
+                    </div>
+                `;
+            }
+            previewHTML += `</div>`; // End of Emergency Contact Details
+
+
+            // Add Hostel Rules in the preview
+            previewHTML += `
+                <h2 class="preview-section-title">Hostel Rules & Regulations</h2>
+                <ul class="preview-rules-list" style="font-size: 0.8rem; line-height: 1.3; margin-top: 5px; margin-bottom: 10px;">
+                    <li>NO SMOKING, ALCOHOL, OR DRUGS are permitted inside the premises.</li>
+                    <li>IT IS MANDATORY TO SECURE YOUR PERSONAL ITEMS. HOSTEL MANAGEMENT WILL NOT BE RESPONSIBLE for any loss.</li>
+                    <li>Visitors are strictly restricted from 9:00 PM - 8:00 AM without prior approval.</li>
+                    <li>Unauthorized / Uniformed guests are not allowed.</li>
+                    <li>Cleanliness and quiet hours must be observed at all times.</li>
+                    <li>Any damage to hostel property will be fined.</li>
+                    <li>Random inspections may be conducted.</li>
+                    <li>Violations can lead to suspension or removal from the hostel, without refund at any stage.</li>
+                </ul>
+            `;
+            
+            previewContent.innerHTML = previewHTML;
+            
+            // 2. Setup WhatsApp Link
+            const whatsappNumber = '923153491876'; 
+            const studentName = document.getElementById('fullName').value;
+            const prefilledMessage = encodeURIComponent(`Hostel Application Submission for ${studentName}. I have attached the image of the finalized application form. Please review. Thank you.`);
+            
+            const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${prefilledMessage}`;
+            document.getElementById('whatsappLink').href = whatsappUrl;
+            document.getElementById('whatsappLink').target = '_blank';
+
+            // 3. Show Preview and Hide Form
+            formContainer.style.display = 'none';
+            previewContainer.style.display = 'block';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Event listener for Edit Form button
+        document.getElementById('editForm').addEventListener('click', function() {
+            previewContainer.style.display = 'none';
+            formContainer.style.display = 'block';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Event listener for Print to PDF button
+        document.getElementById('downloadPdf').addEventListener('click', function() {
+            window.print(); // Triggers the print dialog (user selects "Save as PDF")
+        });
+
+        // Event listener for Download Application as Image
+        document.getElementById('downloadImage').addEventListener('click', function() {
+            const element = document.getElementById('preview-container');
+            
+            const printHideElements = document.querySelectorAll('.print-hide');
+            printHideElements.forEach(el => el.style.display = 'none');
+
+            const originalBg = element.style.backgroundColor;
+            element.style.backgroundColor = '#FFFFFF';
+            
+            html2canvas(element, { 
+                scale: 2, 
+                logging: false, 
+                useCORS: true 
+            }).then(canvas => {
+                printHideElements.forEach(el => el.style.display = '');
+                element.style.backgroundColor = originalBg;
+
+                const studentName = document.getElementById('fullName').value.replace(/[^a-z0-9]/gi, '_').toLowerCase();
+                const imageURL = canvas.toDataURL('image/png');
+                const a = document.createElement('a');
+                a.href = imageURL;
+                a.download = `Hostel_Application_${studentName}_${Date.now()}.png`;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+
+                document.getElementById('whatsappLink').click();
+            });
+        });
+    </script>
+
+</body>
+</html>
